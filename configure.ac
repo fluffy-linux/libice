@@ -32,28 +32,25 @@ XORG_CHECK_SGML_DOCTOOLS(1.8)
 # Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(ICE, xproto xtrans)
 
-# Transport selection macro from xtrans.m4
-XTRANS_CONNECTION_FLAGS
-AC_DEFINE(ICE_t, 1, [Xtrans transport type])
-AC_DEFINE(TRANS_CLIENT, 1, [Xtrans transport client code])
-AC_DEFINE(TRANS_SERVER, 1, [Xtrans transport server code])
-
 # Checks for library functions.
 AC_CHECK_LIB([bsd], [arc4random_buf])
 AC_CHECK_FUNCS([asprintf arc4random_buf getentropy])
-
-# Allow checking code with lint, sparse, etc.
-XORG_WITH_LINT
-XORG_LINT_LIBRARY([ICE])
-LINT_FLAGS="${LINT_FLAGS} ${ICE_CFLAGS} ${XTRANS_CFLAGS}"
-
 
 if test "x$ac_cv_lib_bsd_arc4random_buf" = xyes; then
    BSDLIB=-lbsd
 fi
 AC_SUBST(BSDLIB)
 
+# Transport selection macro from xtrans.m4
+XTRANS_CONNECTION_FLAGS
+AC_DEFINE(ICE_t, 1, [Xtrans transport type])
+AC_DEFINE(TRANS_CLIENT, 1, [Xtrans transport client code])
+AC_DEFINE(TRANS_SERVER, 1, [Xtrans transport server code])
 
+# Allow checking code with lint, sparse, etc.
+XORG_WITH_LINT
+XORG_LINT_LIBRARY([ICE])
+LINT_FLAGS="${LINT_FLAGS} ${ICE_CFLAGS} ${XTRANS_CFLAGS}"
 
 AC_CONFIG_FILES([Makefile
 		doc/Makefile
