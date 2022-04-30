@@ -102,7 +102,7 @@ Author: Ralph Mor, X Consortium
 
 
 /*
- * Maxium number of ICE authentication methods allowed, and maxiumum
+ * Maximum number of ICE authentication methods allowed, and maximum
  * number of authentication data entries allowed to be set in the
  * IceSetPaAuthData function.
  *

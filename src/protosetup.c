@@ -206,7 +206,7 @@ IceProtocolSetup (
 	{
 	    if (errorStringRet && errorLength > 0) {
 		strncpy (errorStringRet,
-		    "IO error occured doing Protocol Setup on connection",
+		    "IO error occurred doing Protocol Setup on connection",
 		    errorLength);
 		errorStringRet[errorLength - 1] = '\0';
 	    }

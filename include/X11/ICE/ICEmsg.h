@@ -278,7 +278,7 @@ extern IcePaAuthStatus _IcePaMagicCookie1Proc (
 
 /*
  * Read pad bytes (for 32 or 64 bit alignment).
- * A maxium of 7 pad bytes can be specified.
+ * A maximum of 7 pad bytes can be specified.
  */
 
 #define IceReadPad(_iceConn, _bytes) \
