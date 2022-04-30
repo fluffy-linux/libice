@@ -530,6 +530,7 @@ ConnectToPeer (char *networkIdsList, char **actualConnectionRet)
 	    if ((connect_stat = _IceTransConnect (trans_conn, address)) < 0)
 	    {
 		_IceTransClose (trans_conn);
+		trans_conn = NULL;
 
 		if (connect_stat == TRANS_TRY_CONNECT_AGAIN)
 		{
