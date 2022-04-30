@@ -1475,7 +1475,7 @@ ProcessAuthReply (
 	    _IceProcessMsgInfo *process_msg_info;
 	    IcePointer clientData = NULL;
 	    char *failureReason = NULL;
-	    Status status = 1;
+	    Status setupStatus = 1;
 
 	    protocolSetupProc = myProtocol->protocol_setup_proc;
 	    protocolActivateProc = myProtocol->protocol_activate_proc;
@@ -1486,7 +1486,7 @@ ProcessAuthReply (
 		 * Notify the client of the Protocol Setup.
 		 */
 
-		status = (*protocolSetupProc) (iceConn,
+		setupStatus = (*protocolSetupProc) (iceConn,
 		    myProtocol->version_recs[iceConn->protosetup_to_me->
 		        my_version_index].major_version,
 		    myProtocol->version_recs[iceConn->protosetup_to_me->
@@ -1505,7 +1505,7 @@ ProcessAuthReply (
 		iceConn->protosetup_to_me->his_release = NULL;
 	    }
 
-	    if (status != 0)
+	    if (setupStatus != 0)
 	    {
 		/*
 		 * Send the Protocol Reply
