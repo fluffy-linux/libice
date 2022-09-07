@@ -137,15 +137,16 @@ extern IcePaAuthStatus _IcePaMagicCookie1Proc (
 	_headerSize + ((_extra) << 3)) > _iceConn->outbufmax) \
         IceFlush (_iceConn); \
     _pMsg = (_msgType *) _iceConn->outbufptr; \
-    if ((_iceConn->outbufptr + \
-	_headerSize + ((_extra) << 3)) <= _iceConn->outbufmax) \
-        _pData = (char *) _pMsg + _headerSize; \
+    _iceConn->outbufptr += _headerSize; \
+    if ((_iceConn->outbufptr + ((_extra) << 3)) <= _iceConn->outbufmax) { \
+        _pData = _iceConn->outbufptr; \
+        _iceConn->outbufptr += ((_extra) << 3); \
+    } \
     else \
         _pData = NULL; \
     _pMsg->majorOpcode = _major; \
     _pMsg->minorOpcode = _minor; \
     _pMsg->length = ((_headerSize - SIZEOF (iceMsg)) >> 3) + (_extra); \
-    _iceConn->outbufptr += (_headerSize + ((_extra) << 3)); \
     _iceConn->send_sequence++
 
 #define IceSimpleMessage(_iceConn, _major, _minor) \
