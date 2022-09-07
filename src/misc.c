@@ -119,6 +119,16 @@ IceFlush (
 	IceConn iceConn
 )
 {
+    /*
+     * Should be impossible, unless we messed up our buffer math somewhere,
+     * or one of our pointers has been corrupted.
+     */
+    if (_X_UNLIKELY(iceConn->outbufptr > iceConn->outbufmax))
+    {
+	IceFatalIOError (iceConn);
+	return 0;
+    }
+
     _IceWrite (iceConn,
 	(unsigned long) (iceConn->outbufptr - iceConn->outbuf),
 	iceConn->outbuf);
