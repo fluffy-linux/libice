@@ -30,7 +30,7 @@ XORG_WITH_XSLTPROC
 XORG_CHECK_SGML_DOCTOOLS(1.8)
 
 # Obtain compiler/linker options for dependencies
-PKG_CHECK_MODULES(ICE, xproto xtrans)
+PKG_CHECK_MODULES(ICE, [xproto >= 7.0.25 xtrans])
 
 # Checks for library functions.
 AC_SEARCH_LIBS([arc4random_buf], [bsd])
