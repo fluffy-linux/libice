@@ -150,6 +150,17 @@ IceProtocolSetup (
 	SIZEOF (iceProtocolSetupMsg), WORD64COUNT (extra),
 	iceProtocolSetupMsg, pMsg, pData);
 
+    if (pData == NULL) {
+	iceConn->outbufptr -= SIZEOF (iceProtocolSetupMsg);
+	free(authIndices);
+	if (errorStringRet && errorLength > 0) {
+	    strncpy (errorStringRet,
+		"Too much extra data for iceProtocolSetupMsg", errorLength);
+	    errorStringRet[errorLength - 1] = '\0';
+	}
+	return (IceProtocolSetupFailure);
+    }
+
     setup_sequence = iceConn->send_sequence;
 
     pMsg->protocolOpcode = myOpcode;

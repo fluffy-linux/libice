@@ -526,10 +526,15 @@ AcceptConnection (
 
     pMsg->versionIndex = versionIndex;
 
-    STORE_STRING (pData, IceVendorString);
-    STORE_STRING (pData, IceReleaseString);
+    if (pData != NULL) {
+	STORE_STRING (pData, IceVendorString);
+	STORE_STRING (pData, IceReleaseString);
 
-    IceFlush (iceConn);
+	IceFlush (iceConn);
+    } else {
+	SEND_STRING (iceConn, IceVendorString);
+	SEND_STRING (iceConn, IceReleaseString);
+    }
 
     iceConn->connection_status = IceConnectAccepted;
 }
@@ -559,10 +564,15 @@ AcceptProtocol (
     pMsg->protocolOpcode = myOpcode;
     pMsg->versionIndex = versionIndex;
 
-    STORE_STRING (pData, vendor);
-    STORE_STRING (pData, release);
+    if (pData != NULL) {
+	STORE_STRING (pData, vendor);
+	STORE_STRING (pData, release);
 
-    IceFlush (iceConn);
+	IceFlush (iceConn);
+    } else {
+	SEND_STRING (iceConn, vendor);
+	SEND_STRING (iceConn, release);
+    }
 
 
     /*
@@ -2555,4 +2565,3 @@ _IceProcessCoreMessage (
 const int		_IceVersionCount = 1;
 const _IceVersion	_IceVersions[] = {
 			    {IceProtoMajor, IceProtoMinor, _IceProcessCoreMessage}};
-

@@ -180,6 +180,20 @@ typedef struct {
 
 
 /*
+ * SEND FOO - write to connection instead of buffer
+ */
+#define SEND_STRING(_iceConn, _string) \
+{ \
+    char _padding[3] = { 0 }; \
+    CARD16 _len = (CARD16) strlen (_string); \
+    IceWriteData32 (_iceConn, 2, &_len); \
+    if (_len) \
+        IceSendData (_iceConn, _len, (char *) _string);  \
+    if (PAD32 (2 + _len)) \
+        IceSendData (_iceConn, PAD32 (2 + _len), _padding); \
+}
+
+/*
  * EXTRACT FOO
  */
 
