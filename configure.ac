@@ -31,16 +31,13 @@ XORG_CHECK_SGML_DOCTOOLS(1.8)
 
 # Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(ICE, [xproto >= 7.0.25 xtrans])
+PKG_CHECK_MODULES([LIBBSD], [libbsd-overlay], [
+	CFLAGS="$CFLAGS $LIBBSD_CFLAGS"
+	LIBS="$LIBS $LIBBSD_LIBS"
+], [:])
 
 # Checks for library functions.
-AC_SEARCH_LIBS([arc4random_buf], [bsd])
 AC_CHECK_FUNCS([asprintf arc4random_buf getentropy])
-
-if test "x$ac_cv_search_arc4random_buf" = x-lbsd; then
-   AC_DEFINE([HAVE_LIBBSD], [1], [Define to use libbsd])
-   BSDLIB=-lbsd
-fi
-AC_SUBST(BSDLIB)
 
 # Transport selection macro from xtrans.m4
 XTRANS_CONNECTION_FLAGS

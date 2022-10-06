@@ -9,4 +9,4 @@ Version: @PACKAGE_VERSION@
 Requires: xproto
 Cflags: -I${includedir}
 Libs: -L${libdir} -lICE
-Libs.Private: @BSDLIB@
+Libs.Private: @LIBBSD_LIBS@

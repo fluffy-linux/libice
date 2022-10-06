@@ -35,8 +35,8 @@ Author: Ralph Mor, X Consortium
 
 #include <time.h>
 
-#ifdef HAVE_LIBBSD
-#include <bsd/stdlib.h>	/* for arc4random_buf() */
+#ifdef HAVE_ARC4RANDOM_BUF
+#include <stdlib.h>	/* for arc4random_buf() */
 #endif
 
 #include <unistd.h>
