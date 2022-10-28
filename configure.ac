@@ -31,10 +31,17 @@ XORG_CHECK_SGML_DOCTOOLS(1.8)
 
 # Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(ICE, [xproto >= 7.0.25 xtrans])
-PKG_CHECK_MODULES([LIBBSD], [libbsd-overlay], [
+
+# Checks for non-standard functions and fallback to libbsd if we can
+# We only check for arc4random_buf, because if we have that, we don't
+# need/use getentropy.
+AC_LINK_IFELSE([AC_LANG_CALL([], [arc4random_buf])],
+               [TRY_LIBBSD="no"], [TRY_LIBBSD="yes"])
+AS_IF([test "x$TRY_LIBBSD" = "xyes"],
+      [PKG_CHECK_MODULES([LIBBSD], [libbsd-overlay], [
 	CFLAGS="$CFLAGS $LIBBSD_CFLAGS"
 	LIBS="$LIBS $LIBBSD_LIBS"
-], [:])
+], [:])])
 
 # Checks for library functions.
 AC_CHECK_FUNCS([asprintf arc4random_buf getentropy])
