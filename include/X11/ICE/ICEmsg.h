@@ -128,6 +128,7 @@ extern IcePaAuthStatus _IcePaMagicCookie1Proc (
  */
 
 #define IceGetHeader(_iceConn, _major, _minor, _headerSize, _msgType, _pMsg) \
+do { \
     static_assert(_headerSize <= 1024, \
                   "Header size larger than ICE_OUTBUFSIZE"); \
     if ((_iceConn->outbufptr + _headerSize) > _iceConn->outbufmax) \
@@ -137,9 +138,11 @@ extern IcePaAuthStatus _IcePaMagicCookie1Proc (
     _pMsg->minorOpcode = _minor; \
     _pMsg->length = (_headerSize - SIZEOF (iceMsg)) >> 3; \
     _iceConn->outbufptr += _headerSize; \
-    _iceConn->send_sequence++
+    _iceConn->send_sequence++; \
+} while (0)
 
 #define IceGetHeaderExtra(_iceConn, _major, _minor, _headerSize, _extra, _msgType, _pMsg, _pData) \
+do { \
     static_assert(_headerSize <= 1024, \
                   "Header size larger than ICE_OUTBUFSIZE"); \
     if ((_iceConn->outbufptr + \
@@ -156,7 +159,8 @@ extern IcePaAuthStatus _IcePaMagicCookie1Proc (
     _pMsg->majorOpcode = _major; \
     _pMsg->minorOpcode = _minor; \
     _pMsg->length = ((_headerSize - SIZEOF (iceMsg)) >> 3) + (_extra); \
-    _iceConn->send_sequence++
+    _iceConn->send_sequence++; \
+} while (0)
 
 #define IceSimpleMessage(_iceConn, _major, _minor) \
 { \
