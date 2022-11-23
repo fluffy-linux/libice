@@ -32,6 +32,9 @@ XORG_CHECK_SGML_DOCTOOLS(1.8)
 # Obtain compiler/linker options for dependencies
 PKG_CHECK_MODULES(ICE, [xproto >= 7.0.25 xtrans])
 
+# Checks for typedefs, structures, and compiler characteristics.
+AC_SYS_LARGEFILE
+
 # Checks for non-standard functions and fallback to libbsd if we can
 # We only check for arc4random_buf, because if we have that, we don't
 # need/use getentropy.
