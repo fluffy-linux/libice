@@ -1,7 +1,7 @@
 
 # Initialize Autoconf
 AC_PREREQ([2.60])
-AC_INIT([libICE], [1.1.0],
+AC_INIT([libICE], [1.1.1],
         [https://gitlab.freedesktop.org/xorg/lib/libice/-/issues], [libICE])
 AC_CONFIG_SRCDIR([Makefile.am])
 AC_CONFIG_HEADERS([config.h])
