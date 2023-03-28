@@ -43,6 +43,12 @@ Author: Ralph Mor, X Consortium
 #include <stdlib.h>
 #include <stddef.h>
 
+#ifdef O_CLOEXEC
+#define FOPEN_CLOEXEC "e"
+#else
+#define FOPEN_CLOEXEC ""
+#define O_CLOEXEC 0
+#endif
 
 /*
  * Vendor & Release
