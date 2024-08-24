@@ -231,9 +231,11 @@ typedef struct {
     CARD16 _len; \
     EXTRACT_CARD16 (_pBuf, _swap, _len); \
     _string = malloc (_len + 1); \
-    memcpy (_string, _pBuf, _len); \
+    if (_string != NULL) { \
+        memcpy (_string, _pBuf, _len); \
+        _string[_len] = '\0'; \
+    } \
     _pBuf += _len; \
-    _string[_len] = '\0'; \
     if (PAD32 (2 + _len)) \
         _pBuf += PAD32 (2 + _len); \
 }
