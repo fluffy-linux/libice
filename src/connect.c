@@ -94,7 +94,7 @@ IceOpenConnection (
     for (i = 0; i < _IceConnectionCount; i++)
     {
 	char *strptr;
-	if ((strptr = (char *) strstr (
+	if ((strptr = strstr (
 	    networkIdsList, _IceConnectionStrings[i])) != NULL)
 	{
 	    char ch = *(strptr + strlen (_IceConnectionStrings[i]));
@@ -534,7 +534,7 @@ ConnectToPeer (char *networkIdsList, char **actualConnectionRet)
 
     while (ptr < endptr && !madeConnection)
     {
-	if ((delim = (char *) strchr (ptr, ',')) == NULL)
+	if ((delim = strchr (ptr, ',')) == NULL)
 	    delim = endptr;
 
 	len = delim - ptr;
