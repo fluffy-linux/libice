@@ -401,7 +401,7 @@ IceOpenConnection (
     gotReply = False;
     ioErrorOccured = False;
 
-    while (!gotReply && !ioErrorOccured)
+    while (!gotReply && !ioErrorOccured && iceConn)
     {
 	ioErrorOccured = (IceProcessMessages (
 	    iceConn, &replyWait, &gotReply) == IceProcessMessagesIOError);
