@@ -527,6 +527,8 @@ ConnectToPeer (char *networkIdsList, char **actualConnectionRet)
     else
     {
        address = malloc (len + 1);
+       if (address == NULL)
+           return NULL;
        address_size = len;
     }
 
