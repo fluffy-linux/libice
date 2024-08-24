@@ -194,7 +194,7 @@ do { \
     CARD16 _len = (CARD16) strlen (_string); \
     IceWriteData32 (_iceConn, 2, &_len); \
     if (_len) \
-        IceSendData (_iceConn, _len, (char *) _string);  \
+        IceSendData (_iceConn, _len, _string);  \
     if (PAD32 (2 + _len)) \
         IceSendData (_iceConn, PAD32 (2 + _len), _padding); \
 } while (0)
