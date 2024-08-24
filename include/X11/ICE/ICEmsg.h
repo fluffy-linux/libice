@@ -58,7 +58,7 @@ extern void _IceReadSkip (
 extern void _IceWrite (
     IceConn		/* iceConn */,
     unsigned long	/* nbytes */,
-    char *		/* ptr */
+    const char *	/* ptr */
 );
 
 

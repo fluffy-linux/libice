@@ -348,7 +348,7 @@ void
 _IceWrite (
 	register IceConn iceConn,
 	unsigned long	 nbytes,
-	register char	 *ptr
+	const char	 *ptr
 )
 {
     register unsigned long nleft;
