@@ -944,7 +944,15 @@ ProcessConnectionSetup (
     if (hisAuthCount > 0)
     {
 	hisAuthNames = malloc (hisAuthCount * sizeof (char *));
-	EXTRACT_LISTOF_STRING (pData, swap, hisAuthCount, hisAuthNames);
+	if (hisAuthNames != NULL)
+	{
+	    EXTRACT_LISTOF_STRING (pData, swap, hisAuthCount, hisAuthNames);
+	}
+	else
+	{
+	    SKIP_LISTOF_STRING (pData, swap, hisAuthCount, pEnd, break);
+	    hisAuthCount = 0;
+	}
     }
 
     hisVersionCount = message->versionCount;
