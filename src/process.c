@@ -1948,6 +1948,13 @@ ProcessProtocolSetup (
     }
 
     EXTRACT_STRING (pData, swap, protocolName);
+    if (protocolName == NULL)
+    {
+	_IceErrorSetupFailed (iceConn, message->protocolOpcode,
+	    "protocolName allocation failed");
+	IceDisposeCompleteMessage (iceConn, pStart);
+	return (0);
+    }
 
     if (iceConn->process_msg_info)
     {
