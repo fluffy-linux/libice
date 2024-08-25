@@ -619,7 +619,7 @@ ProcessError (
     IceReadCompleteMessage (iceConn, SIZEOF (iceErrorMsg),
 	iceErrorMsg, message, pStart);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || pStart == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, pStart);
 	return (0);
@@ -900,7 +900,7 @@ ProcessConnectionSetup (
     IceReadCompleteMessage (iceConn, SIZEOF (iceConnectionSetupMsg),
 	iceConnectionSetupMsg, message, pStart);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || pStart == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, pStart);
 	return (0);
@@ -1152,7 +1152,7 @@ ProcessAuthRequired (
     IceReadCompleteMessage (iceConn, SIZEOF (iceAuthRequiredMsg),
 	iceAuthRequiredMsg, message, authData);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || authData == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, authData);
 	return (0);
@@ -1341,7 +1341,7 @@ ProcessAuthReply (
     IceReadCompleteMessage (iceConn, SIZEOF (iceAuthReplyMsg),
 	iceAuthReplyMsg, message, replyData);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || replyData == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, replyData);
 	return (0);
@@ -1635,7 +1635,7 @@ ProcessAuthNextPhase (
     IceReadCompleteMessage (iceConn, SIZEOF (iceAuthNextPhaseMsg),
 	iceAuthNextPhaseMsg, message, authData);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || authData == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, authData);
 	return (0);
@@ -1762,7 +1762,7 @@ ProcessConnectionReply (
     IceReadCompleteMessage (iceConn, SIZEOF (iceConnectionReplyMsg),
 	iceConnectionReplyMsg, message, pStart);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || pStart == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, pStart);
 	return (0);
@@ -1889,7 +1889,7 @@ ProcessProtocolSetup (
     IceReadCompleteMessage (iceConn, SIZEOF (iceProtocolSetupMsg),
 	iceProtocolSetupMsg, message, pStart);
 
-    if (!IceValidIO (iceConn))
+    if (!IceValidIO (iceConn) || pStart == NULL)
     {
 	IceDisposeCompleteMessage (iceConn, pStart);
 	return (0);
