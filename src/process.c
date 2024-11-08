@@ -446,12 +446,15 @@ AuthRequired (
 
     pMsg->authIndex = authIndex;
     pMsg->authDataLength = authDataLen;
-    pMsg->length += WORD64COUNT (authDataLen);
 
-    IceWriteData (iceConn, authDataLen, (char *) authData);
+    if (authDataLen) {
+	pMsg->length += WORD64COUNT (authDataLen);
 
-    if (PAD64 (authDataLen))
-	IceWritePad (iceConn, PAD64 (authDataLen));
+	IceWriteData (iceConn, authDataLen, (char *) authData);
+
+	if (PAD64 (authDataLen))
+	    IceWritePad (iceConn, PAD64 (authDataLen));
+    }
 
     IceFlush (iceConn);
 }
