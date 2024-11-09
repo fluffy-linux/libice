@@ -489,7 +489,8 @@ write_counted_string (FILE *file, unsigned short count, const char *string)
     if (!write_short (file, count))
 	return (0);
 
-    if (fwrite (string, sizeof (char), count, file) != count)
+    if ((count > 0) &&
+        (fwrite (string, sizeof (char), count, file) != count))
 	return (0);
 
     return (1);
