@@ -1341,7 +1341,7 @@ ProcessAuthReply (
     iceAuthReplyMsg 	*message;
     int			replyDataLen;
     IcePointer		replyData;
-    int 		authDataLen;
+    int 		authDataLen = 0;
     IcePointer 		authData = NULL;
     char		*errorString = NULL;
 
